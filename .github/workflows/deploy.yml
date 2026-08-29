@@ -1,0 +1,34 @@
+name: Deploy Example App
+
+on:
+  push:
+    branches: [ master, main ]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    name: Build & Deploy Demo App
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18
+
+      - name: Install dependencies
+        working-directory: examples/webnative-sqlite-ipfs
+        run: npm install
+
+      - name: Build static site
+        working-directory: examples/webnative-sqlite-ipfs
+        run: npm run build
+
+      - name: Upload Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: webnative-sqlite-ipfs-dist
+          path: examples/webnative-sqlite-ipfs/dist
