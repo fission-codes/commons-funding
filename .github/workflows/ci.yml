@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [ master, main, fix-issue ]
+  pull_request:
+    branches: [ master, main ]
+
+jobs:
+  test:
+    name: Build and Test Example App
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18
+          cache: 'npm'
+          cache-dependency-path: examples/webnative-sqlite-ipfs/package-lock.json
+
+      - name: Install dependencies
+        working-directory: examples/webnative-sqlite-ipfs
+        run: npm ci || npm install
+
+      - name: Typecheck
+        working-directory: examples/webnative-sqlite-ipfs
+        run: npx tsc --noEmit
+
+      - name: Run Test Suite
+        working-directory: examples/webnative-sqlite-ipfs
+        run: npm run test
+
+      - name: Build Production Assets
+        working-directory: examples/webnative-sqlite-ipfs
+        run: npm run build

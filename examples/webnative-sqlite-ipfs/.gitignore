@@ -1,0 +1,7 @@
+node_modules
+dist
+dist-ssr
+*.local
+.pnpm-workspace-state-v1.json
+.modules.yaml
+.package-map.json

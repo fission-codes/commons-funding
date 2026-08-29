@@ -1,0 +1,6 @@
+packages:
+  - 'examples/*'
+ignoredBuiltDependencies:
+  - classic-level
+  - esbuild
+  - protobufjs

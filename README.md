@@ -5,7 +5,15 @@
 [![Discord](https://img.shields.io/discord/478735028319158273.svg)](https://discord.gg/zAQBDEq)
 [![Discourse](https://img.shields.io/discourse/https/talk.fission.codes/topics)](https://talk.fission.codes)
 
+## Featured Examples & Bounties
 
+### 🚀 Webnative SQLite on IPFS (`examples/webnative-sqlite-ipfs`)
+An example application implementing SQLite relational databases running in WebAssembly (WASM) persisted to IPFS using Fission's Webnative SDK and WNFS (WebNative File System).
+
+- **Features**: WNFS public & private encrypted persistence, Webnative Lobby Auth & DIDs, WNFS revision/version tracking, Interactive SQL studio, Schema browser, and IPFS CID commitment.
+- **Documentation & Guide**: See [examples/webnative-sqlite-ipfs/README.md](examples/webnative-sqlite-ipfs/README.md).
+
+---
 
 ## Open Collective
 
