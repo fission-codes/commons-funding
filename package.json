@@ -1,0 +1,13 @@
+{
+  "name": "webnative-sqlite-ipfs-demo",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "start": "node src/app.js"
+  },
+  "dependencies": {
+    "@fission-suite/webnative": "^0.12.0",
+    "sql.js": "^1.8.0"
+  }
+}
